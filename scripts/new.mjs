@@ -1,0 +1,3 @@
+import fs from 'node:fs/promises';
+const args=process.argv.slice(2);const draft=args.includes('--draft');const title=args.filter(a=>a!=='--draft').join(' ').trim();if(!title){console.error('Usage: npm run new -- "文章标题" [--draft]');process.exit(1);}
+const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());const slug=title.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,'');if(!slug)throw Error('标题需要包含文字或数字');const file=`content/posts/${date}-${slug}.md`;await fs.writeFile(file,`---\ntitle: ${JSON.stringify(title)}\ndate: ${date}\nslug: ${slug}\ntags: []\n${draft?'draft: true\n':''}---\n\n在这里开始写作。\n`,{flag:'wx'});console.log(file);
