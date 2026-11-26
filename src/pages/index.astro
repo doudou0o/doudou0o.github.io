@@ -1,0 +1,53 @@
+---
+import { getCollection } from 'astro:content';
+import Shell from '../layouts/Shell.astro';
+import PostRow from '../components/PostRow.astro';
+import Photo from '../components/Photo.astro';
+import { gallery } from '../lib/gallery.mjs';
+const posts = (await getCollection('posts'))
+  .map((p) => ({ id: p.id, ...p.data }))
+  .sort((a, b) => b.date.localeCompare(a.date));
+const photos = await gallery();
+---
+
+<Shell>
+  <section class="home-intro">
+    <div>
+      <h1>嗨，我是 Leo。</h1>
+      <p>
+        写代码，也认真研究今天吃什么。
+        <br />
+        这里有技术、日常，还有一些突发奇想。
+      </p>
+    </div>
+    <Photo photo={photos.heroPhoto} hero />
+  </section>
+  <section class="home-content">
+    <div class="home-writing">
+      <div class="home-section-heading">
+        <h2>最近的记录</h2>
+        <nav aria-label="首页内容分类">
+          <a href="/" aria-current="page">
+            全部
+          </a>
+          <a href="/articles/tech/">技术</a>
+          <a href="/articles/life/">日常</a>
+        </nav>
+      </div>
+      {posts.slice(0, 3).map((p) => (
+        <PostRow post={p} compact />
+      ))}
+      <a class="text-link all-articles" href="/articles/">
+        所有文章 ↗
+      </a>
+    </div>
+    <aside class="home-photos" aria-label="照片与配图">
+      {photos.homePhotos.map((photo) => (
+        <Photo photo={photo} />
+      ))}
+      <a class="text-link" href="/photos/">
+        去照片墙看看 ↗
+      </a>
+    </aside>
+  </section>
+</Shell>

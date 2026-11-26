@@ -1,0 +1,24 @@
+---
+const { photo, hero = false } = Astro.props;
+---
+
+{photo && (
+  <figure class:list={['photo', { 'hero-photo': hero }]}>
+    <button
+      data-photo={photo.src}
+      data-caption={photo.caption}
+      aria-label={`查看大图：${photo.alt}`}
+    >
+      <img
+        src={photo.src}
+        alt={photo.alt}
+        loading={hero ? 'eager' : 'lazy'}
+        fetchpriority={hero ? 'high' : 'auto'}
+        width="1200"
+        height="700"
+        style={`object-position:${photo.focus[0]}% ${photo.focus[1]}%`}
+      />
+    </button>
+    <figcaption>{photo.caption}</figcaption>
+  </figure>
+)}

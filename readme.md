@@ -1,66 +1,83 @@
-# 豆豆的技术札记
+# 豆豆0o 的个人博客
 
-Leo / 豆豆0o 的轻量博客。Markdown + 小型 Node.js 静态构建器，GitHub Pages 托管。无 Hexo、无前端框架、无后台、无数据库。
+Astro + Markdown / HTML，GitHub Pages 托管。视觉按 2026-11-27 终稿实现：暮色湖岸背景、透明阅读区、暖白文字与浅杏色强调。
 
-## 使用
+## 本地使用
 
-需要 Node.js 22 或更新版本。
+推荐 Node.js 24 LTS（最低 22.19）。
 
 ```sh
 npm ci
 npm run dev
 ```
 
-打开 http://127.0.0.1:4321 。修改后重新运行 dev，或运行 `npm run build` 后刷新。构建输出为 dist。
+预览地址：http://127.0.0.1:4880 。这是本轮新实现，不是旧的 4875 预览。
 
 ```sh
-npm run new -- "文章标题"
-npm run new -- "未完成的想法" --draft
 npm run build
 npm run check
+npm test
+npm run preview
 ```
 
-## 写作
+浏览器检查（macOS Chrome）：`npm run test:browser`。完整 HTML / 视频 / 读书笔记临时样本检查：`npm run test:media`，需要本地 ffmpeg；测试后会删除样本并重新构建真实内容。
 
-文章位于 content/posts，每篇 Markdown 顶部只需要：
+## 写文章
 
-```yaml
----
-title: 一篇新札记
-date: 2026-11-16
-slug: a-new-note
-tags: [AI, Engineering]
----
+```sh
+npm run new -- "文章标题" --slug=stable-slug
+npm run new -- "读书笔记" --slug=book-note --category=life --type=reading
+npm run new -- "互动页面" --slug=interactive-page --html=full
+npm run new -- "图解文章" --slug=diagram --html=fragment
 ```
 
-`slug` 可省略，默认使用文件名；发布后不要变更。`description` 可自定义摘要，`draft: true` 隐藏草稿。支持表格、代码高亮、LaTeX 公式、HTML、自动目录。图片放同名目录，使用 `![说明](./图片.png)`。附件同样处理。
+新内容默认是草稿。审阅后把 `draft` 改为 `false`，再构建和确认发布。
 
-站点日常信息只在 site.config.mjs 修改，8 个字段；导航与页面结构由模板统一维护。旧文章保留原 abbrlink 和 URL。日记、LeetCode、数据挖掘页面保留原地址并设置 noindex，不进入文章搜索与 RSS。
+- Markdown 位于 `content/posts/*.md`。
+- HTML 位于 `content/html/<id>/`，其中 `meta.json` 存文章信息，`index.html` 存内容；相邻资源一并管理。
+- 标题、日期为必填；新建命令同时生成稳定 ID 和 slug。历史文章保留 abbrlink。
+- 分类 `tech`（技术）支持 `article`（文章）、`video`（视频）；`life`（日常）还支持 `reading`（读书笔记）、`game`（游戏）。类型与文章的文件格式独立。
+- 标签、摘要、更新日期、系列可选。游戏是内容类型，不自动运行或托管游戏服务。
+- Markdown 附件放同名目录，用 `./图片.png` 引用。HTML 资源放在自身目录；完整 HTML 原样发布并在博客阅读页中嵌入，也可独立打开。
+- 视频使用 `video: ./clip.mp4`，字幕使用 `captions: ./captions.vtt`，不自动播放。超过 GitHub 文件／仓库限制的视频应使用合适的外部媒体地址。
+- 读书笔记可填 `book: { title: 书名, author: 作者, cover: 图库ID }`。
+- `cover` 和 `book.cover` 必须引用图库 ID，而非任意图片路径。
 
-## 功能
+## 图库
 
-首页分页、标签、时间归档、全文搜索（标题/标签/正文）、RSS、sitemap、SEO、深浅色切换、目录定位、阅读进度、阅读时间、复制代码/链接、上一篇/下一篇、404、打印样式和移动端布局。
+图库清单：`content/photos/gallery.json`。当前附带的是终稿截图重建的站点插画，已明确标注，不代表 Leo 的个人摄影或旅行经历。
 
-评论沿用原 GitHub Issues：在文章底部进入已有讨论，未有线程的新文可以发起 Issue。保留历史评论，但不嵌入旧 Gitalk，也不携带 OAuth secret。评论交互发生在 GitHub。
+```sh
+npm run photo -- add /绝对路径/照片.jpg --id=my-photo --alt=图片描述 --caption=照片说明 --category=日常
+npm run photo -- crop my-photo 60 40
+npm run photo -- hero my-photo
+npm run photo -- home my-photo another-photo
+```
+
+裁切采用非破坏式焦点坐标（0–100%）。图库原图保存在 `content/photos/assets/`，只有公开条目会复制到构建输出。首页展示和文章封面都从这个图库选择。管理发生在本地，没有公开编辑后台。
+
+## 评论、统计与打赏
+
+- Giscus 文章讨论和独立留言板已经实现，以 `post:<稳定ID>`（留言板为 `page:guestbook`） 匹配；历史 Gitalk Issues 仍有入口。
+- 需要仓库启用 Discussions、安装 Giscus App，然后填写 `site.config.mjs` 中的 repoId / categoryId / guestbookCategoryId。未配置时显示真实状态与 GitHub 交流入口。
+- 浏览次数预留 HTTPS 计数接口适配，`viewsEndpoint` 为空时不请求、不显示虚假数字。GET `?id=...` 查询，POST 记录一次浏览，返回 `{ "count": 123 }`。服务须支持站点 CORS；前端不放密钥。本地预览不计数，同标签页 session 内只 POST 一次。
+- 旧 LeanCloud 历史数据尚未确认能否读取，暂未导入。接口真实接入与历史数据处理仍需确认。
+- 打赏使用 `public/donate/` 的现有微信／支付宝收款码，不提交订单或记录付款结果。
 
 ## 发布
 
-开发与写作统一使用 blog 分支。`.github/workflows/pages.yml` 会安装锁定依赖、构建、检查并发布到 GitHub Pages。首次上线需将仓库 Settings → Pages → Source 改为 GitHub Actions。自定义域名继续使用 doudou0o.com，保留 Enforce HTTPS。
+GitHub Actions 只在 `blog` 分支发布；PR 到 `blog` 构建和检查，不部署。当前新开发分支仅用于审阅，未推送、未改变 Pages 设置。
 
-当前 redesign/fieldnotes 是本地待审阅版本，尚未切换线上发布源。master 保留旧站生成文件作为回退。上线时在明确授权后将变更合入 blog 并推送，不需要再维护生成文件分支。
+生产发布必须由 Leo 明确授权。域名 `doudou0o.com` 与 HTTPS 保留；首次部署需在仓库 Pages 设置中选择 GitHub Actions。
 
-## 目录
+站内搜索、RSS、sitemap、归档均只包含公开内容。构建会保留旧 `.html` 地址与标题锚点，不需要读者更换书签。Astro 负责生成页面，最后一步仅把历史页面放回原地址。
 
-- content/posts：文章与同名附件目录
-- content/pages：旧日记及专题页面
-- content/comments.json：历史讨论链接
-- public：静态文件、验证文件和域名
-- web：统一样式与少量浏览器脚本
-- scripts：构建、预览、新建与检查
-- site.config.mjs：站点信息
+## 私人内容与边界
 
-## 回退与边界
+日记已经从本分支的当前文件树移除，本机保留在仓库之外；不构建、不索引、不发布。旧提交可能仍包含历史日记，本次未改写 Git 历史。不要把日记重新加入仓库。
 
-旧 Hexo 源码保留于本地 `backup/hexo-before-redesign` 分支以及完整原仓库备份。新系统没有浏览器后台、账户体系、云端草稿、阅读量统计。日记的 noindex 只控制索引，不是访问权限。
+完整 HTML 是作者自己维护的可信页面，不接收访客上传。HTML 的脚本、外部服务与移动端仍需逐篇审阅。内部检查不保证第三方图片或服务可用。
 
-历史正文按原样保留，仅转换旧图片语法并修正三处跨文章 PPT 附件路径。旧文章中的外部图片与外部链接可能随第三方站点变化；本地检查不保证外部服务可用。
+简书／公众号／小红书分发属于第二期，本期没有接入、发布或预建插件框架。
+
+详细交接见 [docs/implementation.md](docs/implementation.md)，视觉约束见 [docs/visual-reference/manifest.json](docs/visual-reference/manifest.json)。

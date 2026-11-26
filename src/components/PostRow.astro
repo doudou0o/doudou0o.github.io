@@ -1,0 +1,30 @@
+---
+import { categories, types } from '../lib/content.mjs';
+import Icon from './Icon.astro';
+const { post: p, compact = false } = Astro.props;
+---
+
+<article class:list={['post-row', { compact }]}>
+  <div class="post-stamp">
+    <span>
+      {categories[p.category]} · {types[p.type]}
+    </span>
+    <time datetime={p.date}>{p.date}</time>
+  </div>
+  <div class="post-summary">
+    <h2>
+      <a href={p.url}>{p.title}</a>
+    </h2>
+    <p>{p.excerpt}</p>
+    {compact && (
+      <a class="text-link row-more" href={p.url} aria-label={`阅读：${p.title}`}>
+        <Icon name="arrow-right" size={28} />
+      </a>
+    )}
+  </div>
+  {!compact && (
+    <a class="row-arrow" href={p.url} aria-label={`阅读：${p.title}`}>
+      <Icon name="arrow-right" size={28} />
+    </a>
+  )}
+</article>

@@ -1,0 +1,24 @@
+---
+import Shell from '../layouts/Shell.astro';
+---
+
+<Shell title="搜索" noindex>
+  <header class="page-heading">
+    <h1>搜索文章</h1>
+    <p>查找标题、标签与正文，搜索在你的浏览器本地完成。</p>
+  </header>
+  <form id="page-search" action="/search/" role="search">
+    <label class="sr-only" for="page-query">
+      搜索关键词
+    </label>
+    <input type="search" name="q" id="page-query" placeholder="试试 Python、特征处理…" />
+    <button type="submit">搜索</button>
+  </form>
+  <p data-page-status role="status">
+    输入关键词开始搜索。
+  </p>
+  <div data-page-results></div>
+  <noscript>
+    搜索需要 JavaScript。你也可以浏览<a href="/archives/">文章归档</a>。
+  </noscript>
+</Shell>

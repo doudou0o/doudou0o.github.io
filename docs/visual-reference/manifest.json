@@ -1,0 +1,104 @@
+{
+  "status": "用户确认的视觉终稿，尚未实现为网站",
+  "confirmed_date": "2026-11-27",
+  "homepage": "pages/home.png",
+  "pages": [
+    "photo-wall",
+    "about",
+    "article-list",
+    "technical-article",
+    "guitar-video",
+    "reading-note"
+  ],
+  "categories": {
+    "技术": [
+      "文章",
+      "视频"
+    ],
+    "日常": [
+      "文章",
+      "视频",
+      "读书笔记",
+      "游戏"
+    ]
+  },
+  "category_behavior": "共享列表布局，分类有独立链接与选中标识，类型选项随所选分类变化。全部分类可展示全部类型。游戏是内容类型，不预先承诺可运行游戏功能。",
+  "photo_behavior": "照片先进入统一图库，可选择首页展示图与文章封面，支持调整裁切；选择操作属于作者管理端。",
+  "background_status": "原终稿暮色湖岸背景为当前基准；新生成的10张仅为待用户选择的候选，不自动替换终稿。",
+  "implementation_status": "静态视觉POC，非已实现功能，示例文章、日期、媒体、书封均不是作者真实发布内容。",
+  "copy": {
+    "heading": "嗨，我是 Leo。",
+    "line1": "写代码，也认真研究今天吃什么。",
+    "line2": "这里有技术、日常，还有一些突发奇想。"
+  },
+  "avoid": [
+    "精选、推荐、置顶模块",
+    "浅白阅读底板",
+    "强行把兴趣做成首页模块",
+    "未经用户选择自动将背景候选纳入终稿"
+  ],
+  "visual_direction": "自然、舒服、惬意；暗色自然风景背景，背景可见；暖白柔和无衬线字、浅杏色强调；首页介绍左、宽幅照片右，下方左文章右照片；不复制参考图中的时钟和门户卡片。",
+  "precedence": "本清单分类规则为最终实现依据。article-list.png 已修订为日常分类及四种类型。所有示例内容不作为真实发布记录。",
+  "background_candidates": [
+    {
+      "id": "01-lakeside-blue-hour",
+      "name": "湖岸暮色",
+      "file": "backgrounds/01-lakeside-blue-hour.png",
+      "selected": false
+    },
+    {
+      "id": "02-forest-window",
+      "name": "林间窗影",
+      "file": "backgrounds/02-forest-window.png",
+      "selected": false
+    },
+    {
+      "id": "03-coastal-evening",
+      "name": "海边傍晚",
+      "file": "backgrounds/03-coastal-evening.png",
+      "selected": false
+    },
+    {
+      "id": "04-rainy-garden",
+      "name": "雨后小院",
+      "file": "backgrounds/04-rainy-garden.png",
+      "selected": false
+    },
+    {
+      "id": "05-mountain-mist",
+      "name": "山间薄雾",
+      "file": "backgrounds/05-mountain-mist.png",
+      "selected": false
+    },
+    {
+      "id": "06-cafe-afterhours",
+      "name": "咖啡馆的夜",
+      "file": "backgrounds/06-cafe-afterhours.png",
+      "selected": false
+    },
+    {
+      "id": "07-summer-night-sea",
+      "name": "夏夜海面",
+      "file": "backgrounds/07-summer-night-sea.png",
+      "selected": false
+    },
+    {
+      "id": "08-ink-lakeshore",
+      "name": "水墨远山",
+      "file": "backgrounds/08-ink-lakeshore.png",
+      "selected": false
+    },
+    {
+      "id": "09-painted-garden",
+      "name": "晚风庭院",
+      "file": "backgrounds/09-painted-garden.png",
+      "selected": false
+    },
+    {
+      "id": "10-film-river",
+      "name": "沿河散步",
+      "file": "backgrounds/10-film-river.png",
+      "selected": false
+    }
+  ]
+}

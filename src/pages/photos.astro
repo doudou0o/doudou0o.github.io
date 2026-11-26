@@ -1,0 +1,38 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Photo from '../components/Photo.astro';
+import { gallery } from '../lib/gallery.mjs';
+const photos = await gallery();
+const groups = [...new Set(photos.items.map((p) => p.category))];
+---
+
+<Shell title="照片">
+  <header class="page-heading">
+    <h1>照片</h1>
+    <p>一些想留下来的日常。</p>
+  </header>
+  <nav class="category-nav photo-filters" aria-label="照片分类">
+    <a href="/photos/" data-photo-filter="all" aria-current="page">
+      全部
+    </a>
+    {groups.map((g) => (
+      <a href={`/photos/?category=${encodeURIComponent(g)}`} data-photo-filter={g}>
+        {g}
+      </a>
+    ))}
+  </nav>
+  <p class="muted gallery-note">以下为站点配图，非个人摄影作品。</p>
+  <div class="photo-wall">
+    {photos.items.map((p) => (
+      <div data-photo-category={p.category}>
+        <Photo photo={p} />
+      </div>
+    ))}
+  </div>
+  <p class="empty-state" data-photo-empty hidden>
+    这里还没有照片。
+  </p>
+  <a class="text-link" href="/">
+    返回首页 ↗
+  </a>
+</Shell>

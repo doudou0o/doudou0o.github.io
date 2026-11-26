@@ -1,0 +1,17 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Comments from '../components/Comments.astro';
+---
+
+<Shell title="留言板">
+  <header class="page-heading">
+    <p class="breadcrumbs">
+      <a href="/">首页</a> / 留言板
+    </p>
+    <h1>来聊聊</h1>
+    <p>技术、阅读、生活，或是一个突发奇想。</p>
+  </header>
+  <div class="guestbook">
+    <Comments id="guestbook" guestbook />
+  </div>
+</Shell>

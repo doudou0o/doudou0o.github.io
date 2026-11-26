@@ -1,0 +1,213 @@
+---
+import site from '../../site.config.mjs';
+import Icon from '../components/Icon.astro';
+import '../styles/site.css';
+const {
+  title = site.title,
+  description = site.description,
+  article = false,
+  post,
+  canonical = Astro.url.pathname,
+  noindex = false,
+} = Astro.props;
+const url = new URL(canonical, site.url).href;
+const image = new URL('/images/lakeside.webp', site.url).href;
+const path = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="dusk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title===site.title?title:`${title} | ${site.title}`}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    {noindex && <meta name="robots" content="noindex,follow" />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#142e43" />
+    <link rel="icon" href="/assets/img/favicon-64x64.png" />
+    <link rel="alternate" type="application/rss+xml" title={site.title} href="/feed.xml" />
+    {article && (
+      <>
+        <link rel="stylesheet" href="/assets/katex/katex.min.css" />
+        <link rel="stylesheet" href="/assets/code.css" />
+      </>
+    )}
+    <script is:inline>
+      try {
+        const t = localStorage.getItem('blog-theme');
+        if (['dusk', 'night'].includes(t)) document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(
+        article
+          ? {
+              '@context': 'https://schema.org',
+              '@type': 'BlogPosting',
+              headline: title,
+              datePublished: post?.date,
+              dateModified: post?.updated || post?.date,
+              author: { '@type': 'Person', name: 'Leo / 豆豆0o' },
+              mainEntityOfPage: url,
+            }
+          : {
+              '@context': 'https://schema.org',
+              '@type': 'WebSite',
+              name: site.title,
+              url: site.url,
+            },
+      ).replace(/</g, '\u003c')}
+    />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+    <a class="skip" href="#main">
+      跳到正文
+    </a>
+    {article && <div class="reading-progress" aria-hidden="true"></div>}
+    <div class="site-wrap">
+      <header class="site-header">
+        <a class="brand" href="/">
+          豆豆0o
+        </a>
+        <nav aria-label="主导航">
+          <a
+            href="/articles/"
+            aria-current={
+              path.startsWith('/articles') ||
+              path.startsWith('/posts') ||
+              path.startsWith('/archives/')
+                ? 'page'
+                : undefined
+            }
+          >
+            文章
+          </a>
+          <a href="/photos/" aria-current={path.startsWith('/photos') ? 'page' : undefined}>
+            照片
+          </a>
+          <a href="/about/" aria-current={path === '/about/' ? 'page' : undefined}>
+            关于
+          </a>
+        </nav>
+        <div class="header-tools">
+          <button class="icon-button" data-search-open aria-label="搜索文章">
+            <Icon name="magnifying-glass" size={26} />
+          </button>
+          <button
+            class="icon-button"
+            data-theme-toggle
+            aria-label="切换夜间模式"
+            aria-pressed="false"
+          >
+            <Icon name="moon" size={26} />
+          </button>
+        </div>
+      </header>
+      <main id="main">
+        <slot />
+      </main>
+      <footer class="site-footer">
+        <span>豆豆0o 的个人博客</span>
+        <nav aria-label="页脚导航">
+          <a href="/archives/">归档</a>
+          <a href="/tags/">标签</a>
+          <a href="/guestbook/">留言板</a>
+          <a href="/feed.xml">RSS</a>
+          <a href={site.github} target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+        </nav>
+      </footer>
+    </div>
+    <dialog id="search-dialog" aria-labelledby="search-title">
+      <div class="dialog-header">
+        <h2 id="search-title">搜索文章</h2>
+        <button data-dialog-close aria-label="关闭搜索">
+          <Icon name="x" />
+        </button>
+      </div>
+      <form action="/search/" role="search">
+        <label for="dialog-query" class="sr-only">
+          搜索关键词
+        </label>
+        <input
+          id="dialog-query"
+          type="search"
+          name="q"
+          placeholder="标题、标签或正文"
+          autocomplete="off"
+        />
+        <button type="submit">搜索</button>
+      </form>
+      <p data-search-status role="status">
+        输入关键词，搜索所有公开文章。
+      </p>
+      <div data-search-results></div>
+    </dialog>
+    <dialog id="photo-dialog" aria-label="查看图片">
+      <button class="photo-close" data-dialog-close aria-label="关闭图片">
+        <Icon name="x" />
+      </button>
+      <figure>
+        <img src="" alt="" />
+        <figcaption></figcaption>
+      </figure>
+    </dialog>
+    <dialog id="share-dialog" aria-labelledby="share-title">
+      <div class="dialog-header">
+        <h2 id="share-title">分享文章</h2>
+        <button data-dialog-close aria-label="关闭分享">
+          <Icon name="x" />
+        </button>
+      </div>
+      <canvas id="share-qr" aria-label="文章链接二维码"></canvas>
+      <p>用手机扫码继续阅读</p>
+      <button data-copy-link>复制链接</button>
+      <p role="status" data-copy-status></p>
+    </dialog>
+    <dialog id="donate-dialog" aria-labelledby="donate-title">
+      <div class="dialog-header">
+        <h2 id="donate-title">支持写作</h2>
+        <button data-dialog-close aria-label="关闭打赏">
+          <Icon name="x" />
+        </button>
+      </div>
+      <p>如果内容对你有帮助，可以请我喝杯咖啡。</p>
+      <div class="donate-codes">
+        <figure>
+          <img
+            src={site.donate.wechat}
+            alt="微信打赏收款码"
+            loading="lazy"
+            width="240"
+            height="240"
+          />
+          <figcaption>微信</figcaption>
+        </figure>
+        <figure>
+          <img
+            src={site.donate.alipay}
+            alt="支付宝打赏收款码"
+            loading="lazy"
+            width="240"
+            height="240"
+          />
+          <figcaption>支付宝</figcaption>
+        </figure>
+      </div>
+    </dialog>
+    <script>
+      import '../lib/browser.ts';
+    </script>
+  </body>
+</html>

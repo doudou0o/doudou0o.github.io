@@ -1,0 +1,45 @@
+{
+  "hero": "seaside-illustration",
+  "home": [
+    "coffee-illustration",
+    "lakeside-illustration"
+  ],
+  "items": [
+    {
+      "id": "seaside-illustration",
+      "src": "/images/seaside.webp",
+      "alt": "海湾旁的石径、树荫与粉色房屋",
+      "caption": "海边光景 · 站点配图",
+      "category": "风景",
+      "origin": "illustration",
+      "focus": [
+        50,
+        50
+      ]
+    },
+    {
+      "id": "lakeside-illustration",
+      "src": "/images/lakeside.webp",
+      "alt": "暮色下的湖水、山岸与远处灯火",
+      "caption": "暮色湖岸 · 站点配图",
+      "category": "风景",
+      "origin": "illustration",
+      "focus": [
+        50,
+        65
+      ]
+    },
+    {
+      "id": "coffee-illustration",
+      "src": "/images/coffee.webp",
+      "alt": "窗边树荫下的冰咖啡与展开的书",
+      "caption": "窗边片刻 · 站点配图",
+      "category": "日常",
+      "origin": "illustration",
+      "focus": [
+        50,
+        50
+      ]
+    }
+  ]
+}

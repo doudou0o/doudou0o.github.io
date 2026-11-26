@@ -1,0 +1,48 @@
+---
+import Shell from '../layouts/Shell.astro';
+import Photo from '../components/Photo.astro';
+import { gallery } from '../lib/gallery.mjs';
+const photos = await gallery();
+---
+
+<Shell title="关于我">
+  <header class="page-heading about-heading">
+    <h1>关于我</h1>
+    <p class="about-hello">嗨，我是 Leo，也叫豆豆0o。</p>
+    <p>
+      软件工程师、AI 平台负责人。参与产品规划、
+      <br class="desktop-break" />
+      系统架构设计与技术团队管理。
+    </p>
+  </header>
+  <div class="about-layout">
+    <article class="prose">
+      <h2>我关心的事</h2>
+      <p>
+        持续关注 AI Agent、LLM
+        应用、工作流自动化，以及系统架构等方向。喜欢把新技术与实际场景结合，探索更有效的解决方案，也会思考它们在日常工作与生活中的价值。
+      </p>
+      <h2>工作之外</h2>
+      <p>
+        这里也收着生活里的观察、阅读中的想法，以及一些突发奇想。不急着把每件事写成结论，值得留下的，就慢慢记录。
+      </p>
+      <h2>这里记录技术、想法与日常。</h2>
+      <p>希望它像一个安静的角落，让想法自然生长，也和同样感兴趣的朋友产生一些交流。</p>
+      <h2>找到我</h2>
+      <p>
+        欢迎在 <a href="https://github.com/doudou0o">GitHub ↗</a> 上和我交流，也可以到
+        <a href="/guestbook/">留言板</a>坐坐。
+      </p>
+      <p>
+        <a href="mailto:bluecc021@gmail.com">邮件联系 ↗</a>{' '}
+        <a href="https://www.jianshu.com/u/fc401e542314">简书 ↗</a>{' '}
+        <a href="/feed.xml">RSS 订阅 ↗</a>
+      </p>
+    </article>
+    <aside class="about-photos">
+      {photos.items.map((p) => (
+        <Photo photo={p} />
+      ))}
+    </aside>
+  </div>
+</Shell>
