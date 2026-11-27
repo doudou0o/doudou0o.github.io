@@ -6,15 +6,12 @@
   --accent: #ffb382;
   --line: rgba(240, 241, 230, 0.37);
   --surface: rgba(9, 28, 44, 0.76);
-  --shade: rgba(5, 20, 33, 0.28);
+  --bg-image: url('/images/backgrounds/08-ink-lakeshore.webp');
+  --bg-flip: 1;
+  --bg-shade: 0.1;
   font-family:
     -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   font-synthesis: none;
-}
-html[data-theme='night'] {
-  --shade: rgba(3, 13, 22, 0.64);
-  --surface: rgba(7, 21, 33, 0.94);
-  --accent: #ffc59d;
 }
 * {
   box-sizing: border-box;
@@ -36,10 +33,15 @@ body {
   position: fixed;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(var(--shade), var(--shade)),
-    url('/images/lakeside.webp') center center/cover no-repeat;
+  background: var(--bg-image) center center/cover no-repeat;
+  transform: scaleX(var(--bg-flip));
   pointer-events: none;
+}
+.backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / var(--bg-shade));
 }
 a {
   color: inherit;
@@ -229,6 +231,19 @@ main {
   border-bottom: 1px solid var(--line);
   padding: 28px 0;
   align-items: center;
+}
+.post-list,
+.home-post-list {
+  background: rgb(255 255 255 / 0.055);
+  backdrop-filter: blur(8px);
+  border-radius: 6px;
+  padding-inline: 24px;
+}
+.post-list .post-row:last-child {
+  border-bottom: 0;
+}
+.home-post-list .compact + .compact {
+  border-top: 1px solid rgb(240 241 230 / 0.12);
 }
 .post-stamp {
   font-size: 15px;
@@ -846,14 +861,25 @@ main {
 .about-layout .prose h2:first-child {
   margin-top: 12px;
 }
-.about-photos {
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+.about-photo {
+  align-self: start;
   padding-top: 24px;
 }
-.about-photos img {
-  height: 260px;
+.about-photo img {
+  height: auto;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+}
+.prose .quote-intro {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 32px;
+}
+.prose .about-quote {
+  background: transparent;
+  line-height: 1.9;
+  font-size: 18px;
+  padding-block: 4px;
 }
 .guestbook {
   max-width: 860px;
@@ -1240,13 +1266,6 @@ dialog::backdrop {
   .about-heading {
     padding: 40px 0 32px;
   }
-  .about-photos {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .about-photos img {
-    height: 210px;
-  }
   .about-layout .prose {
     font-size: 18px;
   }
@@ -1460,12 +1479,6 @@ dialog::backdrop {
   .about-layout .prose h2 {
     font-size: 25px;
   }
-  .about-photos {
-    grid-template-columns: 1fr;
-  }
-  .about-photos img {
-    height: 240px;
-  }
   .book-details {
     gap: 20px;
     align-items: start;
@@ -1524,6 +1537,58 @@ dialog::backdrop {
   }
   .icon-button {
     min-width: 40px;
+  }
+}
+@media (max-width: 760px) {
+  .about-photo {
+    max-width: 360px;
+    width: 100%;
+    grid-row: 1;
+    padding-top: 0;
+  }
+}
+@media (max-width: 600px) {
+  .site-header {
+    flex-wrap: wrap;
+    gap: 0;
+    padding-top: 12px;
+  }
+  .header-tools {
+    margin-left: auto;
+    border-left: 0;
+    padding-left: 0;
+  }
+  .site-header nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    margin: 4px 0 0;
+    font-size: 17px;
+    gap: 12px;
+  }
+  .site-header nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    white-space: nowrap;
+  }
+  .icon-button {
+    min-width: 44px;
+  }
+  .post-list,
+  .home-post-list {
+    padding-inline: 16px;
+  }
+  .home-post-list .compact {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .home-post-list .post-stamp {
+    border-right: 0;
+    padding: 0;
+    flex-direction: row;
+    gap: 16px;
+    font-size: 13px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

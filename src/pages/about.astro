@@ -9,25 +9,36 @@ const photos = await gallery();
   <header class="page-heading about-heading">
     <h1>关于我</h1>
     <p class="about-hello">嗨，我是 Leo，也叫豆豆0o。</p>
-    <p>
-      软件工程师、AI 平台负责人。参与产品规划、
-      <br class="desktop-break" />
-      系统架构设计与技术团队管理。
-    </p>
+    <p>写代码，做 AI 平台，也记录工作之外的生活。</p>
   </header>
   <div class="about-layout">
     <article class="prose">
-      <h2>我关心的事</h2>
+      <h2>工作里</h2>
       <p>
-        持续关注 AI Agent、LLM
-        应用、工作流自动化，以及系统架构等方向。喜欢把新技术与实际场景结合，探索更有效的解决方案，也会思考它们在日常工作与生活中的价值。
+        我是一名软件工程师、AI 平台负责人。平时做 AI Agent、LLM 应用与工作流自动化，
+        也参与产品规划、系统架构设计和技术团队管理。
+      </p>
+      <p>
+        喜欢把复杂的问题拆开，找到可以动手验证的办法。选择技术时，关心它解决了什么问题，
+        也关心留下的系统是不是简单、可靠、好维护。
       </p>
       <h2>工作之外</h2>
       <p>
-        这里也收着生活里的观察、阅读中的想法，以及一些突发奇想。不急着把每件事写成结论，值得留下的，就慢慢记录。
+        也想把工作之外的时间认真过好：读点书，看看风景，研究今天吃什么，
+        偶尔写下一个还没想明白的问题。生活里那些细小的发现，也值得留下来。
       </p>
-      <h2>这里记录技术、想法与日常。</h2>
-      <p>希望它像一个安静的角落，让想法自然生长，也和同样感兴趣的朋友产生一些交流。</p>
+      <h2>关于这里</h2>
+      <p>
+        这里收着技术笔记、实践中遇到的问题，也收着日常的见闻和阅读。
+        写下来，方便以后回看，也希望能和有相似兴趣的人聊聊。
+      </p>
+      <p class="quote-intro">旧博客里留下的这段话，也带到这里。</p>
+      <blockquote class="about-quote" lang="en">
+        <p>
+          Never forget what you are, for surely the world will not. Make it your strength. Then it
+          can never be your weakness. Armor yourself in it, and it will never be used to hurt you.
+        </p>
+      </blockquote>
       <h2>找到我</h2>
       <p>
         欢迎在 <a href="https://github.com/doudou0o">GitHub ↗</a> 上和我交流，也可以到
@@ -39,10 +50,8 @@ const photos = await gallery();
         <a href="/feed.xml">RSS 订阅 ↗</a>
       </p>
     </article>
-    <aside class="about-photos">
-      {photos.items.map((p) => (
-        <Photo photo={p} />
-      ))}
+    <aside class="about-photo" aria-label="关于我的照片">
+      <Photo photo={photos.aboutPhoto} />
     </aside>
   </div>
 </Shell>

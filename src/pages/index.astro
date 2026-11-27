@@ -34,9 +34,11 @@ const photos = await gallery();
           <a href="/articles/life/">日常</a>
         </nav>
       </div>
-      {posts.slice(0, 3).map((p) => (
-        <PostRow post={p} compact />
-      ))}
+      <div class="home-post-list">
+        {posts.slice(0, 3).map((p) => (
+          <PostRow post={p} compact />
+        ))}
+      </div>
       <a class="text-link all-articles" href="/articles/">
         所有文章 ↗
       </a>

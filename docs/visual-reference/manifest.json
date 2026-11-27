@@ -24,7 +24,7 @@
   },
   "category_behavior": "共享列表布局，分类有独立链接与选中标识，类型选项随所选分类变化。全部分类可展示全部类型。游戏是内容类型，不预先承诺可运行游戏功能。",
   "photo_behavior": "照片先进入统一图库，可选择首页展示图与文章封面，支持调整裁切；选择操作属于作者管理端。",
-  "background_status": "原终稿暮色湖岸背景为当前基准；新生成的10张仅为待用户选择的候选，不自动替换终稿。",
+  "background_status": "2026-11-28 用户选定：默认水墨远山，统一额外压暗10%；保留沿河散步、沙滩落日（左右翻转）、临海露台（左右翻转），其余仅留档。",
   "implementation_status": "静态视觉POC，非已实现功能，示例文章、日期、媒体、书封均不是作者真实发布内容。",
   "copy": {
     "heading": "嗨，我是 Leo。",
@@ -44,61 +44,157 @@
       "id": "01-lakeside-blue-hour",
       "name": "湖岸暮色",
       "file": "backgrounds/01-lakeside-blue-hour.png",
-      "selected": false
+      "selected": false,
+      "retained": false,
+      "flip": false,
+      "shade": 0.1
     },
     {
       "id": "02-forest-window",
       "name": "林间窗影",
       "file": "backgrounds/02-forest-window.png",
-      "selected": false
+      "selected": false,
+      "retained": false,
+      "flip": false,
+      "shade": 0.1
     },
     {
       "id": "03-coastal-evening",
       "name": "海边傍晚",
       "file": "backgrounds/03-coastal-evening.png",
-      "selected": false
+      "selected": false,
+      "retained": false,
+      "flip": false,
+      "shade": 0.1
     },
     {
       "id": "04-rainy-garden",
       "name": "雨后小院",
       "file": "backgrounds/04-rainy-garden.png",
-      "selected": false
+      "selected": false,
+      "retained": false,
+      "flip": false,
+      "shade": 0.1
     },
     {
       "id": "05-mountain-mist",
       "name": "山间薄雾",
       "file": "backgrounds/05-mountain-mist.png",
-      "selected": false
+      "selected": false,
+      "retained": false,
+      "flip": false,
+      "shade": 0.1
     },
     {
       "id": "06-cafe-afterhours",
       "name": "咖啡馆的夜",
       "file": "backgrounds/06-cafe-afterhours.png",
-      "selected": false
+      "selected": false,
+      "retained": false,
+      "flip": false,
+      "shade": 0.1
     },
     {
       "id": "07-summer-night-sea",
       "name": "夏夜海面",
       "file": "backgrounds/07-summer-night-sea.png",
-      "selected": false
+      "selected": false,
+      "retained": false,
+      "flip": false,
+      "shade": 0.1
     },
     {
       "id": "08-ink-lakeshore",
       "name": "水墨远山",
       "file": "backgrounds/08-ink-lakeshore.png",
-      "selected": false
+      "selected": true,
+      "retained": true,
+      "flip": false,
+      "shade": 0.1
     },
     {
       "id": "09-painted-garden",
       "name": "晚风庭院",
       "file": "backgrounds/09-painted-garden.png",
-      "selected": false
+      "selected": false,
+      "retained": false,
+      "flip": false,
+      "shade": 0.1
     },
     {
       "id": "10-film-river",
       "name": "沿河散步",
       "file": "backgrounds/10-film-river.png",
-      "selected": false
+      "selected": false,
+      "retained": true,
+      "flip": false,
+      "shade": 0.1
+    },
+    {
+      "id": "11-sandy-sunset",
+      "name": "沙滩落日",
+      "file": "backgrounds/11-sandy-sunset.png",
+      "selected": false,
+      "retained": true,
+      "flip": true,
+      "shade": 0.1
+    },
+    {
+      "id": "12-rocky-coast",
+      "name": "礁石海岸",
+      "file": "backgrounds/12-rocky-coast.png",
+      "selected": false,
+      "retained": false,
+      "flip": false,
+      "shade": 0.1
+    },
+    {
+      "id": "13-turquoise-bay",
+      "name": "暮色海湾",
+      "file": "backgrounds/13-turquoise-bay.png",
+      "selected": false,
+      "retained": false,
+      "flip": false,
+      "shade": 0.1
+    },
+    {
+      "id": "14-seaside-terrace",
+      "name": "临海露台",
+      "file": "backgrounds/14-seaside-terrace.png",
+      "selected": false,
+      "retained": true,
+      "flip": true,
+      "shade": 0.1
     }
-  ]
+  ],
+  "interactive_preview": {
+    "entry": "interactive/index.html",
+    "article": "interactive/article.html",
+    "status": "本地HTML交互预览，非生产站点",
+    "backgrounds": 14,
+    "validation": "JS语法、本地资源与19项HTTP检查通过；浏览器连接连续超时，未完成实际视觉与交互验收。"
+  },
+  "background_selection": {
+    "default": "08-ink-lakeshore",
+    "shade": 0.1,
+    "retained": [
+      {
+        "id": "08-ink-lakeshore",
+        "flip": false
+      },
+      {
+        "id": "10-film-river",
+        "flip": false
+      },
+      {
+        "id": "11-sandy-sunset",
+        "flip": true
+      },
+      {
+        "id": "14-seaside-terrace",
+        "flip": true
+      }
+    ],
+    "implementation": "CSS对背景层与缩略图使用scaleX(-1)，正文与其他图片不翻转；原始图片不修改。"
+  }
 }

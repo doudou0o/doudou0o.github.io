@@ -13,6 +13,7 @@ const photo = z.object({
 const schema = z.object({
   hero: z.string().nullable(),
   home: z.array(z.string()),
+  about: z.string().nullable().default(null),
   items: z.array(photo),
 });
 export async function gallery() {
@@ -24,13 +25,14 @@ export async function gallery() {
   }
   const items = data.items.filter((p) => !p.draft);
   const find = (id) => items.find((p) => p.id === id);
-  for (const id of [data.hero, ...data.home].filter(Boolean)) {
-    if (!find(id)) throw Error('首页照片必须引用公开图库条目：' + id);
+  for (const id of [data.hero, data.about, ...data.home].filter(Boolean)) {
+    if (!find(id)) throw Error('照片选择必须引用公开图库条目：' + id);
   }
   return {
     ...data,
     items,
     heroPhoto: find(data.hero),
+    aboutPhoto: find(data.about),
     homePhotos: data.home.map(find).filter(Boolean),
     find,
   };

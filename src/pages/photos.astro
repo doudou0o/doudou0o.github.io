@@ -4,6 +4,7 @@ import Photo from '../components/Photo.astro';
 import { gallery } from '../lib/gallery.mjs';
 const photos = await gallery();
 const groups = [...new Set(photos.items.map((p) => p.category))];
+const hasPhotos = photos.items.some((p) => p.origin === 'photo');
 ---
 
 <Shell title="照片">
@@ -21,7 +22,11 @@ const groups = [...new Set(photos.items.map((p) => p.category))];
       </a>
     ))}
   </nav>
-  <p class="muted gallery-note">以下为站点配图，非个人摄影作品。</p>
+  <p class="muted gallery-note">
+    {hasPhotos
+      ? '照片与配图收录在一起，站点配图已在图注中注明。'
+      : '以下为站点配图，非个人摄影作品。'}
+  </p>
   <div class="photo-wall">
     {photos.items.map((p) => (
       <div data-photo-category={p.category}>

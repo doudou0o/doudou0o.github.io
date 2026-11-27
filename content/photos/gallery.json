@@ -40,6 +40,79 @@
         50,
         50
       ]
+    },
+    {
+      "id": "08-ink-lakeshore",
+      "src": "/images/backgrounds/08-ink-lakeshore.webp",
+      "alt": "水墨般的远山与安静的湖面",
+      "caption": "水墨远山 · 站点配图",
+      "category": "风景",
+      "origin": "illustration",
+      "focus": [
+        50,
+        50
+      ]
+    },
+    {
+      "id": "10-film-river",
+      "src": "/images/backgrounds/10-film-river.webp",
+      "alt": "柔和光线下的河岸风景",
+      "caption": "沿河散步 · 站点配图",
+      "category": "风景",
+      "origin": "illustration",
+      "focus": [
+        50,
+        50
+      ]
+    },
+    {
+      "id": "11-sandy-sunset",
+      "src": "/images/backgrounds/11-sandy-sunset.webp",
+      "alt": "落日下的海滩与海面",
+      "caption": "沙滩落日 · 站点配图",
+      "category": "风景",
+      "origin": "illustration",
+      "focus": [
+        50,
+        50
+      ]
+    },
+    {
+      "id": "14-seaside-terrace",
+      "src": "/images/backgrounds/14-seaside-terrace.webp",
+      "alt": "面向大海的露台与植物",
+      "caption": "临海露台 · 站点配图",
+      "category": "风景",
+      "origin": "illustration",
+      "focus": [
+        50,
+        50
+      ]
+    },
+    {
+      "id": "02-forest-window",
+      "src": "/images/backgrounds/02-forest-window.webp",
+      "alt": "窗前的树影与林间光线",
+      "caption": "林间窗影 · 站点配图",
+      "category": "日常",
+      "origin": "illustration",
+      "focus": [
+        50,
+        50
+      ]
+    },
+    {
+      "id": "09-painted-garden",
+      "src": "/images/backgrounds/09-painted-garden.webp",
+      "alt": "绘画风格的花园与庭院",
+      "caption": "晚风庭院 · 站点配图",
+      "category": "日常",
+      "origin": "illustration",
+      "focus": [
+        50,
+        50
+      ]
     }
-  ]
+  ],
+  "about": "coffee-illustration"
 }

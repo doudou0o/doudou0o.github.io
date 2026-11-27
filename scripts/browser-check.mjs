@@ -60,12 +60,60 @@ try {
     await page.locator('[data-search-open]').evaluate((b) => b === document.activeElement),
     true,
   );
-  await page.locator('[data-theme-toggle]').click();
-  assert.equal(await page.locator('html').getAttribute('data-theme'), 'night');
-  await page.reload({ waitUntil: 'networkidle' });
-  assert.equal(await page.locator('html').getAttribute('data-theme'), 'night');
-  await page.screenshot({ path: 'reports/home-night.png', fullPage: true });
-  await page.locator('[data-theme-toggle]').click();
+  assert.equal(await page.locator('html').getAttribute('data-background'), '08-ink-lakeshore');
+  for (const id of ['10-film-river', '11-sandy-sunset', '14-seaside-terrace', '08-ink-lakeshore']) {
+    await page.locator('[data-background-next]').click();
+    await page.waitForFunction(
+      (expected) => document.documentElement.dataset.background === expected,
+      id,
+    );
+    assert.equal(
+      await page
+        .locator('[data-background-next]')
+        .evaluate((button) => button === document.activeElement),
+      true,
+    );
+    const flipped = ['11-sandy-sunset', '14-seaside-terrace'].includes(id);
+    assert.equal(
+      await page.locator('.backdrop').evaluate((el) => getComputedStyle(el).transform),
+      flipped ? 'matrix(-1, 0, 0, 1, 0, 0)' : 'matrix(1, 0, 0, 1, 0, 0)',
+    );
+    assert.equal(
+      await page.locator('main').evaluate((el) => getComputedStyle(el).transform),
+      'none',
+    );
+    assert.equal(
+      await page
+        .locator('.backdrop')
+        .evaluate((el) => getComputedStyle(el, '::after').backgroundColor),
+      'rgba(0, 0, 0, 0.1)',
+    );
+    await page.reload({ waitUntil: 'networkidle' });
+    assert.equal(await page.locator('html').getAttribute('data-background'), id);
+    await page.screenshot({ path: `reports/background-${id}.png` });
+  }
+  await page.locator('[data-background-next]').click();
+  await page.waitForFunction(() => document.documentElement.dataset.background === '10-film-river');
+  await page.goto(base + '/about/', { waitUntil: 'networkidle' });
+  assert.equal(await page.locator('html').getAttribute('data-background'), '10-film-river');
+  assert.equal(await page.locator('.about-photo img').count(), 1);
+  const quote =
+    'Never forget what you are, for surely the world will not. Make it your strength. Then it can never be your weakness. Armor yourself in it, and it will never be used to hurt you.';
+  assert.equal(
+    (await page.locator('.about-quote').textContent()).replace(/\s+/g, ' ').trim(),
+    quote,
+  );
+  assert.equal(
+    await page
+      .locator('.site-header nav a')
+      .first()
+      .textContent()
+      .then((s) => s.trim()),
+    '主页',
+  );
+  await page.screenshot({ path: 'reports/about-updated.png', fullPage: true });
+  await page.evaluate(() => localStorage.removeItem('blog-background-v1'));
+  await page.goto(base, { waitUntil: 'networkidle' });
   await page.locator('.hero-photo button').click();
   assert(await page.locator('#photo-dialog').evaluate((d) => d.open));
   await page.keyboard.press('Escape');
@@ -90,6 +138,10 @@ try {
     );
   }
   await page.goto(base + '/articles/tech/', { waitUntil: 'networkidle' });
+  const fill = await page
+    .locator('.post-list')
+    .evaluate((el) => getComputedStyle(el).backgroundColor);
+  assert.equal(fill, 'rgba(255, 255, 255, 0.055)');
   assert.equal(await page.locator('.category-nav [aria-current]').textContent(), '技术');
   assert.equal(await page.locator('.type-nav a').count(), 3);
   await page.screenshot({ path: 'reports/articles-desktop.png', fullPage: true });
@@ -102,6 +154,7 @@ try {
   );
   assert((await page.locator('[data-page-results] .search-result').count()) > 0);
   await page.goto(base + '/photos/?category=风景', { waitUntil: 'networkidle' });
+  assert.equal(await page.locator('.photo-wall .photo').count(), 9);
   assert.equal(await page.locator('.photo-filters [aria-current]').textContent(), '风景');
   await page.screenshot({ path: 'reports/photos-desktop.png', fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
@@ -127,9 +180,11 @@ try {
       {
         checks,
         interactions: [
-          'search, empty results and direct query',
+          'search and direct query',
           'dialog Escape and focus restoration',
-          'theme persistence',
+          'four backgrounds, 10% shade, isolated flips, refresh and cross-page persistence',
+          'single About photo and exact original quote',
+          'subtle article list surface and expanded gallery',
           'photo lightbox',
           'KaTeX and TOC',
           'share QR',
@@ -147,7 +202,7 @@ try {
     ),
   );
   console.log(
-    `PASS: ${checks.length} responsive page checks; search, dialogs, media, theme, types, no-JS; no local request failures or browser errors.`,
+    `PASS: ${checks.length} responsive page checks; backgrounds, search, dialogs, gallery, About, types, no-JS; no local request failures or browser errors.`,
   );
 } finally {
   await browser.close();

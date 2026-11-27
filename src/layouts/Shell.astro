@@ -1,6 +1,7 @@
 ---
 import site from '../../site.config.mjs';
 import Icon from '../components/Icon.astro';
+import { backgrounds, backgroundStorageKey } from '../lib/backgrounds.mjs';
 import '../styles/site.css';
 const {
   title = site.title,
@@ -11,12 +12,12 @@ const {
   noindex = false,
 } = Astro.props;
 const url = new URL(canonical, site.url).href;
-const image = new URL('/images/lakeside.webp', site.url).href;
+const image = new URL(backgrounds[0].src, site.url).href;
 const path = Astro.url.pathname;
 ---
 
 <!doctype html>
-<html lang="zh-CN" data-theme="dusk">
+<html lang="zh-CN" data-background={backgrounds[0].id}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -40,11 +41,17 @@ const path = Astro.url.pathname;
         <link rel="stylesheet" href="/assets/code.css" />
       </>
     )}
-    <script is:inline>
+    <script is:inline define:vars={{ backgrounds, backgroundStorageKey }}>
+      let selectedBackground = backgrounds[0];
       try {
-        const t = localStorage.getItem('blog-theme');
-        if (['dusk', 'night'].includes(t)) document.documentElement.dataset.theme = t;
+        const saved = localStorage.getItem(backgroundStorageKey);
+        selectedBackground =
+          backgrounds.find((background) => background.id === saved) || backgrounds[0];
       } catch {}
+      document.documentElement.dataset.background = selectedBackground.id;
+      document.documentElement.style.setProperty('--bg-image', `url("${selectedBackground.src}")`);
+      document.documentElement.style.setProperty('--bg-flip', selectedBackground.flip ? '-1' : '1');
+      document.documentElement.style.setProperty('--bg-shade', String(selectedBackground.shade));
     </script>
     <script
       type="application/ld+json"
@@ -80,6 +87,9 @@ const path = Astro.url.pathname;
           豆豆0o
         </a>
         <nav aria-label="主导航">
+          <a href="/" aria-current={path === '/' ? 'page' : undefined}>
+            主页
+          </a>
           <a
             href="/articles/"
             aria-current={
@@ -103,16 +113,12 @@ const path = Astro.url.pathname;
           <button class="icon-button" data-search-open aria-label="搜索文章">
             <Icon name="magnifying-glass" size={26} />
           </button>
-          <button
-            class="icon-button"
-            data-theme-toggle
-            aria-label="切换夜间模式"
-            aria-pressed="false"
-          >
-            <Icon name="moon" size={26} />
+          <button class="icon-button" data-background-next aria-label="切换背景" title="切换背景">
+            <Icon name="image" size={26} />
           </button>
         </div>
       </header>
+      <p class="sr-only" data-background-status role="status" aria-live="polite"></p>
       <main id="main">
         <slot />
       </main>

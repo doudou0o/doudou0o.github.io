@@ -1,29 +1,45 @@
 import QRCode from 'qrcode';
+import { backgrounds, backgroundStorageKey, resolveBackground } from './backgrounds.mjs';
 const $ = (selector: string, root: ParentNode = document) =>
   root.querySelector(selector) as HTMLElement;
 const all = (selector: string, root: ParentNode = document) =>
   Array.from(root.querySelectorAll(selector)) as HTMLElement[];
-const themeButton = $('[data-theme-toggle]');
-function syncTheme() {
-  const night = document.documentElement.dataset.theme === 'night';
-  themeButton?.setAttribute('aria-pressed', String(night));
-  themeButton?.setAttribute('aria-label', night ? '切换暮色模式' : '切换夜间模式');
-  all('.giscus-host iframe').forEach((frame) =>
-    (frame as HTMLIFrameElement).contentWindow?.postMessage(
-      { giscus: { setConfig: { theme: night ? 'dark' : 'transparent_dark' } } },
-      'https://giscus.app',
-    ),
-  );
+const backgroundButton = $('[data-background-next]') as HTMLButtonElement;
+function applyBackground(background: (typeof backgrounds)[number]) {
+  const root = document.documentElement;
+  root.dataset.background = background.id;
+  root.style.setProperty('--bg-image', `url("${background.src}")`);
+  root.style.setProperty('--bg-flip', background.flip ? '-1' : '1');
+  root.style.setProperty('--bg-shade', String(background.shade));
+  const next = backgrounds[(backgrounds.indexOf(background) + 1) % backgrounds.length];
+  const label = `切换背景：当前${background.name}，下一张${next.name}`;
+  backgroundButton?.setAttribute('aria-label', label);
+  backgroundButton?.setAttribute('title', label);
 }
-themeButton?.addEventListener('click', () => {
-  const next = document.documentElement.dataset.theme === 'night' ? 'dusk' : 'night';
-  document.documentElement.dataset.theme = next;
+applyBackground(resolveBackground(document.documentElement.dataset.background));
+backgroundButton?.addEventListener('click', async () => {
+  if (backgroundButton.getAttribute('aria-busy') === 'true') return;
+  const current = resolveBackground(document.documentElement.dataset.background);
+  const next = backgrounds[(backgrounds.indexOf(current) + 1) % backgrounds.length];
+  backgroundButton.setAttribute('aria-busy', 'true');
   try {
-    localStorage.setItem('blog-theme', next);
-  } catch {}
-  syncTheme();
+    const image = new Image();
+    image.src = next.src;
+    await image.decode();
+    applyBackground(next);
+    try {
+      localStorage.setItem(backgroundStorageKey, next.id);
+    } catch {}
+    $('[data-background-status]').textContent = `背景已切换为${next.name}`;
+  } catch {
+    $('[data-background-status]').textContent = '背景暂时加载失败，请重试。';
+  } finally {
+    backgroundButton.removeAttribute('aria-busy');
+  }
 });
-syncTheme();
+window.addEventListener('storage', (event) => {
+  if (event.key === backgroundStorageKey) applyBackground(resolveBackground(event.newValue));
+});
 const triggers = new WeakMap<HTMLDialogElement, HTMLElement>();
 function openDialog(id: string) {
   const d = $(id) as HTMLDialogElement;
@@ -271,7 +287,7 @@ function initGiscus(host: HTMLElement) {
     'reactions-enabled': '1',
     'emit-metadata': '0',
     'input-position': 'top',
-    theme: document.documentElement.dataset.theme === 'night' ? 'dark' : 'transparent_dark',
+    theme: 'transparent_dark',
     lang: 'zh-CN',
     loading: 'lazy',
   };

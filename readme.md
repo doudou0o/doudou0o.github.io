@@ -1,6 +1,8 @@
 # 豆豆0o 的个人博客
 
-Astro + Markdown / HTML，GitHub Pages 托管。视觉按 2026-11-27 终稿实现：暮色湖岸背景、透明阅读区、暖白文字与浅杏色强调。
+Astro + Markdown / HTML，GitHub Pages 托管。视觉按 2026-11-28 更新交接实现：默认水墨远山，保留四张背景，透明阅读区、淡白列表底、暖白文字与浅杏色强调。
+
+右上角图片按钮每次切换到下一张背景，刷新和跨页面保留选择。四张背景统一额外压暗 10%，沙滩落日、临海露台只翻转背景图层。
 
 ## 本地使用
 
@@ -52,6 +54,7 @@ npm run photo -- add /绝对路径/照片.jpg --id=my-photo --alt=图片描述 -
 npm run photo -- crop my-photo 60 40
 npm run photo -- hero my-photo
 npm run photo -- home my-photo another-photo
+npm run photo -- about my-portrait
 ```
 
 裁切采用非破坏式焦点坐标（0–100%）。图库原图保存在 `content/photos/assets/`，只有公开条目会复制到构建输出。首页展示和文章封面都从这个图库选择。管理发生在本地，没有公开编辑后台。
