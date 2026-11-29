@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import matter from 'gray-matter';
 import { loadPosts, exists } from '../src/lib/content.mjs';
 import { gallery } from '../src/lib/gallery.mjs';
 const out = '.generated/public';
@@ -7,6 +8,26 @@ await fs.rm('.generated', { recursive: true, force: true });
 await fs.mkdir(out, { recursive: true });
 await fs.cp('public', out, { recursive: true });
 const posts = await loadPosts();
+async function unpublished(file) {
+  if (!(await exists(file))) return false;
+  const source = await fs.readFile(file, 'utf8');
+  const data = file.endsWith('.json') ? JSON.parse(source) : matter(source).data;
+  return data.draft === true || data.published === false;
+}
+async function publishAsset(source) {
+  const name = path.basename(source);
+  if (name.startsWith('.') || ['meta.json', 'private', 'diary', 'local'].includes(name))
+    return false;
+  const stat = await fs.lstat(source);
+  // Do not let an attachment link escape the explicitly published directory.
+  if (stat.isSymbolicLink()) return false;
+  if (stat.isDirectory()) {
+    return (
+      !(await unpublished(path.join(source, 'meta.json'))) && !(await unpublished(source + '.md'))
+    );
+  }
+  return !source.endsWith('.md') || !(await unpublished(source));
+}
 for (const p of (await gallery()).items) {
   if (p.src.startsWith('/images/gallery/')) {
     const dest = path.join(out, p.src);
@@ -16,11 +37,11 @@ for (const p of (await gallery()).items) {
 }
 for (const p of posts) {
   if (!(await exists(p.sourceDir))) continue;
-  const dest = path.join(out, p.fullHTML ? `documents/${p.id}` : p.assetBase);
+  const dest = path.join(out, p.assetBase);
   await fs.mkdir(dest, { recursive: true });
   await fs.cp(p.sourceDir, dest, {
     recursive: true,
-    filter: (s) => !['meta.json'].includes(path.basename(s)),
+    filter: publishAsset,
   });
 }
 await fs.mkdir(`${out}/assets`, { recursive: true });

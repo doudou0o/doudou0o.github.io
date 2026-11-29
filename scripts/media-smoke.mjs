@@ -15,7 +15,7 @@ try {
     created.push(dir);
     const id = names[i],
       draft = i === 4,
-      type = i === 2 ? 'video' : i === 3 ? 'reading' : 'article',
+      type = i === 0 || i === 2 ? 'video' : i === 3 ? 'reading' : 'article',
       category = i >= 2 ? 'life' : 'tech';
     const meta = {
       id,
@@ -24,7 +24,7 @@ try {
       type,
       category,
       draft,
-      ...(i === 2 ? { video: './clip.mp4', captions: './captions.vtt' } : {}),
+      ...(i === 0 || i === 2 ? { video: './clip.mp4', captions: './captions.vtt' } : {}),
       ...(i === 3
         ? { book: { title: '测试书籍', author: '测试作者', cover: 'seaside-illustration' } }
         : {}),
@@ -40,7 +40,7 @@ try {
       path.join(dir, 'app.js'),
       "document.querySelector('#counter').onclick=e=>e.target.textContent=String(Number(e.target.textContent)+1)",
     );
-    if (i === 2) {
+    if (i === 0 || i === 2) {
       await run('/opt/homebrew/bin/ffmpeg', [
         '-hide_banner',
         '-loglevel',
@@ -72,6 +72,21 @@ try {
   const frame = page.frameLocator('iframe[title="smoke-full-html"]');
   await frame.locator('#counter').click();
   assert.equal(await frame.locator('#counter').textContent(), '1');
+  await page.locator('video').evaluate((v) => v.load());
+  await page.waitForFunction(() => document.querySelector('video').readyState >= 2);
+  assert.equal(
+    await page.locator('video source').getAttribute('src'),
+    '/documents/smoke-full-html/clip.mp4',
+  );
+  assert.equal(
+    await page.locator('track').getAttribute('src'),
+    '/documents/smoke-full-html/captions.vtt',
+  );
+  await page.locator('video').evaluate((v) => {
+    v.textTracks[0].mode = 'hidden';
+  });
+  await page.waitForFunction(() => document.querySelector('track').readyState === 2);
+  assert.equal(await page.locator('track').evaluate((t) => t.track.cues[0].text), '测试字幕');
   await page.goto(base + '/posts/smoke-fragment/');
   assert.equal(await page.locator('.prose h2').first().textContent(), '内容标题');
   assert(await page.locator('.toc a').count());
@@ -82,6 +97,10 @@ try {
     await page.locator('track').getAttribute('src'),
     '/media/posts/smoke-video/captions.vtt',
   );
+  await page.locator('video').evaluate((v) => {
+    v.textTracks[0].mode = 'hidden';
+  });
+  await page.waitForFunction(() => document.querySelector('track').readyState === 2);
   await page.goto(base + '/posts/smoke-reading/');
   assert((await page.locator('.book-details').textContent()).includes('测试书籍'));
   assert(await page.locator('.book-details img').count());
@@ -89,7 +108,7 @@ try {
   assert(!index.some((p) => p.id === 'smoke-hidden'));
   await assert.rejects(fs.access('dist/media/posts/smoke-hidden/app.js'));
   console.log(
-    'PASS: complete HTML script and adjacent assets, HTML fragment + TOC, playable video + captions, reading-note book details, draft exclusion.',
+    'PASS: complete HTML script and adjacent assets, HTML fragment + TOC, playable video + loaded captions in both formats, reading-note book details, draft exclusion.',
   );
 } finally {
   if (browser) await browser.close();

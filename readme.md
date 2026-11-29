@@ -6,7 +6,7 @@ Astro + Markdown / HTML，GitHub Pages 托管。视觉按 2026-11-28 更新交�
 
 ## 本地使用
 
-推荐 Node.js 24 LTS（最低 22.19）。
+推荐 Node.js 24 LTS（最低 22.23.4，与当前 Astro 要求一致）。
 
 ```sh
 npm ci
@@ -41,6 +41,8 @@ npm run new -- "图解文章" --slug=diagram --html=fragment
 - 分类 `tech`（技术）支持 `article`（文章）、`video`（视频）；`life`（日常）还支持 `reading`（读书笔记）、`game`（游戏）。类型与文章的文件格式独立。
 - 标签、摘要、更新日期、系列可选。游戏是内容类型，不自动运行或托管游戏服务。
 - Markdown 附件放同名目录，用 `./图片.png` 引用。HTML 资源放在自身目录；完整 HTML 原样发布并在博客阅读页中嵌入，也可独立打开。
+- 只扫描 `content/posts/*.md` 和 `content/html/<id>/meta.json` 作为文章入口；附件目录里的 Markdown 可以作为公开下载文件，不会被当作文章。
+- 文章附件默认随正文公开；带 `draft: true` 或 `published: false` 的 Markdown、同名附件目录及带此标记的 HTML 子目录不会复制。隐藏文件、`private` / `diary` / `local` 目录和符号链接也不发布。私人日记仍须保存在仓库之外。
 - 视频使用 `video: ./clip.mp4`，字幕使用 `captions: ./captions.vtt`，不自动播放。超过 GitHub 文件／仓库限制的视频应使用合适的外部媒体地址。
 - 读书笔记可填 `book: { title: 书名, author: 作者, cover: 图库ID }`。
 - `cover` 和 `book.cover` 必须引用图库 ID，而非任意图片路径。

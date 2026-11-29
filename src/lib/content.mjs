@@ -110,10 +110,23 @@ export async function loadPosts(root = process.cwd()) {
   const anchors = JSON.parse(
     await fs.readFile(path.join(root, 'content/legacy-anchors.json'), 'utf8').catch(() => '{}'),
   );
-  const files = (await walk(path.join(root, 'content/posts'))).filter((f) => f.endsWith('.md'));
-  const htmlFiles = (await walk(path.join(root, 'content/html'))).filter(
-    (f) => path.basename(f) === 'meta.json',
-  );
+  // Only designated entry files are articles; nested files belong to their assets.
+  const postsDir = path.join(root, 'content/posts');
+  const htmlDir = path.join(root, 'content/html');
+  const postEntries = (await exists(postsDir))
+    ? await fs.readdir(postsDir, { withFileTypes: true })
+    : [];
+  const htmlEntries = (await exists(htmlDir))
+    ? await fs.readdir(htmlDir, { withFileTypes: true })
+    : [];
+  const files = postEntries
+    .filter((e) => e.isFile() && e.name.endsWith('.md'))
+    .map((e) => path.join(postsDir, e.name));
+  const htmlFiles = [];
+  for (const e of htmlEntries) {
+    const file = path.join(htmlDir, e.name, 'meta.json');
+    if (e.isDirectory() && (await exists(file))) htmlFiles.push(file);
+  }
   const result = [],
     seen = new Set(),
     urls = new Set();
@@ -146,7 +159,12 @@ export async function loadPosts(root = process.cwd()) {
       : `/posts/${encodeURIComponent(slug)}/`;
     if (urls.has(url)) throw Error(`重复 URL：${url}`);
     urls.add(url);
-    const assetBase = d.abbrlink ? `/archives/${slug}/` : `/media/posts/${key}/`;
+    const fullHTML = isHTML && /<(?:!doctype|html)\b/i.test(parsed.content);
+    const assetBase = fullHTML
+      ? `/documents/${key}/`
+      : d.abbrlink
+        ? `/archives/${slug}/`
+        : `/media/posts/${key}/`;
     let raw = parsed.content
       .replace(/^(#{1,6})[\u00a0\u3000]+/gm, '$1 ')
       .replace(/\.\/\{\{\s*abbrlink\s*\}\}\//g, assetBase)
@@ -154,7 +172,6 @@ export async function loadPosts(root = process.cwd()) {
         /\{%\s*img\s+(?:full-image\s+)?(\S+)(?:\s+\d+\s+\d+)?\s*%\}/g,
         (_, u) => `![插图](${u})`,
       );
-    const fullHTML = isHTML && /<(?:!doctype|html)\b/i.test(raw);
     if (!isHTML) raw = raw.replace(/(\]\(|src=["'])\.\/(?!\{)([^)"']+)/g, `$1${assetBase}$2`);
     else if (!fullHTML) {
       const dom = parse(raw);
