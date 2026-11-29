@@ -66,14 +66,14 @@ npm run photo -- about my-portrait
 - Giscus 文章讨论和独立留言板已经实现，以 `post:<稳定ID>`（留言板为 `page:guestbook`） 匹配；历史 Gitalk Issues 仍有入口。
 - 需要仓库启用 Discussions、安装 Giscus App，然后填写 `site.config.mjs` 中的 repoId / categoryId / guestbookCategoryId。未配置时显示真实状态与 GitHub 交流入口。
 - 浏览次数预留 HTTPS 计数接口适配，`viewsEndpoint` 为空时不请求、不显示虚假数字。GET `?id=...` 查询，POST 记录一次浏览，返回 `{ "count": 123 }`。服务须支持站点 CORS；前端不放密钥。本地预览不计数，同标签页 session 内只 POST 一次。
-- 旧 LeanCloud 历史数据尚未确认能否读取，暂未导入。接口真实接入与历史数据处理仍需确认。
+- 旧 LeanCloud 历史数据已于 2026-11-29 确认可读取，尚未导出或迁移。用户确认统计后续再接；后续事项见 [next-todo.md](next-todo.md)。
 - 打赏使用 `public/donate/` 的现有微信／支付宝收款码，不提交订单或记录付款结果。
 
 ## 发布
 
-GitHub Actions 只在 `blog` 分支发布；PR 到 `blog` 构建和检查，不部署。当前新开发分支仅用于审阅，未推送、未改变 Pages 设置。
+`blog` 是新站的默认分支、日常开发基线和发布分支；`master` 冻结保留旧 Hexo 站点用于回退。GitHub Actions 只在推送 `blog` 时发布；PR 到 `blog` 构建和检查，不部署。新站已经上线，Pages 已使用 GitHub Actions。
 
-生产发布必须由 Leo 明确授权。域名 `doudou0o.com` 与 HTTPS 保留；首次部署需在仓库 Pages 设置中选择 GitHub Actions。
+生产发布必须由 Leo 明确授权。域名 `doudou0o.com` 与 HTTPS 保留。剩余事项和已完成的验收见 [next-todo.md](next-todo.md)。
 
 站内搜索、RSS、sitemap、归档均只包含公开内容。构建会保留旧 `.html` 地址与标题锚点，不需要读者更换书签。Astro 负责生成页面，最后一步仅把历史页面放回原地址。
 
