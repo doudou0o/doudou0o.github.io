@@ -1,5 +1,14 @@
 # 2026-11-27 湖岸博客交接
 
+## 2026-11-29 线上发布
+
+本节更新下方历史记录中的发布和留言状态。应用版本 91fee41 已从 blog 分支通过 GitHub Actions 发布，域名保持 https://doudou0o.com；www 跳转主域名，HTTPS 强制开启且证书通过校验。详情见 releases/2026-11-29.md。
+
+- 留言板和文章评论已实测 GitHub 登录、提交、刷新回读，分别创建 Guestbook / Comments 分类下的独立讨论。两条测试内容明确标注为功能测试，保留作验收记录。
+- 用户确认本次先发布，浏览次数后续再接。viewsEndpoint 保持空值，线上不请求计数接口，也不显示占位浏览量。
+- 旧 LeanCloud 历史 Counter 可通过原服务读取，本次只读检查，没有更改或迁移计数；官方宣布 2027-01-12 停服，后续需另选统计后端。
+- Pages 改为 workflow 发布；github-pages 环境仅新增允许 blog 分支的规则，保留原 master 规则与旧站分支，以便回退。
+
 ## 2026-11-29 发布前修复
 
 - Markdown 仅扫描 content/posts/*.md，HTML 仅扫描 content/html/<id>/meta.json；附件 README.md、嵌套 meta.json 不再被误当作文章。未创建内容目录的空站点仍可加载。
@@ -56,9 +65,9 @@
 
 ## 外部接入待办
 
-1. Giscus 仓库授权与分类配置已于 2026-11-29 完成，本地真实评论框加载通过；正式部署后仍需验证 GitHub 登录及留言提交。
-2. 旧站统计使用 LeanCloud。历史计数可用性未核实，未迁移、重置或造数。`viewsEndpoint` 默认空，待确定服务后接入。未对任何计数服务写入。
-3. Pages 生产配置及发布本轮未改；本地提交不等于上线。
+1. Giscus 已于 2026-11-29 线上验证 GitHub 登录、留言板和文章评论提交及刷新回读；旧 Issues 不自动迁移，历史入口保留。
+2. 旧 LeanCloud 历史计数可读取，本次未迁移、重置或写入。用户确认本次先发布、统计后续再接，`viewsEndpoint` 保持空值。
+3. Pages 生产发布已完成，发布方式和回退边界见上方线上发布记录。
 
 Giscus 接入条件参考：https://giscus.app/zh-CN 。
 
