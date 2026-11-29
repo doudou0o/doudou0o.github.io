@@ -1,5 +1,15 @@
 # 2026-11-27 湖岸博客交接
 
+## 2026-11-29 Giscus 接入
+
+本节更新下方历史记录中的评论接入状态。
+
+- 用户开启仓库 Discussions 后，已创建 Comments、Guestbook 两个 Announcement 分类，并通过 GitHub API 回读分类 ID。
+- Giscus App 已安装，仅授权 doudou0o/doudou0o.github.io；安装页面确认权限为读取元数据、读写讨论。两个分类 ID 已填入 site.config.mjs。
+- 使用本机已有 Node 25.6.1 完成 build、check、6 项内容测试；默认 Node 22.14.0 不满足当前 Astro 的版本要求。
+- 本地 Chrome 实测留言板及文章 a66e40a 的 Giscus iframe，分别匹配 page:guestbook / post:a66e40a，显示“0 条评论”和“使用 GitHub 登录”，无配置错误。未进行 OAuth 登录或提交测试留言。
+- 未推送、未部署、未更改 Pages 发布来源；线上是否可用仍待正式部署后验证。上轮 review 的三个内容管线问题不属于本次评论配置改动，仍待修复。
+
 ## 2026-11-28 更新
 
 本节高于下方首版记录。最新视觉交接已同步至 visual-reference/。
@@ -36,7 +46,7 @@
 
 ## 外部接入待办
 
-1. GitHub API 只读核查得到 `has_discussions: false`。需要启用 Discussions、安装 Giscus、取得分类 ID，才能验证真实登录留言。未配置时回退 GitHub 交流入口；不是已经接通的评论服务。
+1. Giscus 仓库授权与分类配置已于 2026-11-29 完成，本地真实评论框加载通过；正式部署后仍需验证 GitHub 登录及留言提交。
 2. 旧站统计使用 LeanCloud。历史计数可用性未核实，未迁移、重置或造数。`viewsEndpoint` 默认空，待确定服务后接入。未对任何计数服务写入。
 3. Pages 生产配置及发布本轮未改；本地提交不等于上线。
 
