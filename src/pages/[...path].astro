@@ -32,14 +32,7 @@ const years = [...new Set((props.posts || []).map((p) => p.date.slice(0, 4)))];
   {kind === 'article' && <Article post={props.post} posts={all} />}
   {kind === 'list' && (
     <>
-      <header class="page-heading">
-        <p class="breadcrumbs">
-          <a href="/">首页</a> / 文章{' '}
-          {props.category !== 'all' && <>/ {categories[props.category]}</>}
-        </p>
-        <h1>文章</h1>
-        <p>记录技术，也记录日常。</p>
-      </header>
+      <h1 class="sr-only">文章</h1>
       <div class="list-toolbar">
         <nav class="category-nav" aria-label="文章分类">
           {['all', 'tech', 'life'].map((c) => (

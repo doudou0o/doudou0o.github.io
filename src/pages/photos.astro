@@ -8,10 +8,7 @@ const hasPhotos = photos.items.some((p) => p.origin === 'photo');
 ---
 
 <Shell title="照片">
-  <header class="page-heading">
-    <h1>照片</h1>
-    <p>一些想留下来的日常。</p>
-  </header>
+  <h1 class="sr-only">照片</h1>
   <nav class="category-nav photo-filters" aria-label="照片分类">
     <a href="/photos/" data-photo-filter="all" aria-current="page">
       全部
